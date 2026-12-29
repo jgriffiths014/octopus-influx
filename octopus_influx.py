@@ -21,7 +21,8 @@ log = logging.getLogger("octopus-influx")
 
 
 def env(name, default=None, required=False):
-    value = os.environ.get(name) or default
+    # Unraid passes blank template fields as a single space, so whitespace-only counts as unset.
+    value = (os.environ.get(name) or "").strip() or default
     if required and not value:
         sys.exit(f"Missing required environment variable {name}")
     return value

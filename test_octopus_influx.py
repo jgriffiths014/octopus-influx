@@ -1,5 +1,6 @@
 import json
 import unittest
+import unittest.mock
 import urllib.parse
 from datetime import datetime, timedelta, timezone
 
@@ -204,6 +205,18 @@ class IntelligentTest(unittest.TestCase):
         [(fields, ts)] = out.find("ev_charging_sessions", device_id="d1")
         self.assertEqual(float(fields["energy_added_kwh"]), 43.72)
         self.assertAlmostEqual(float(fields["duration_hours"]), 12.783333333333333)
+
+
+class ConfigTest(unittest.TestCase):
+    def test_blank_and_whitespace_values_fall_back_to_defaults(self):
+        env = {"OCTOPUS_API_KEY": "k", "OCTOPUS_ACCOUNT_NUMBER": "A-1", "INFLUX_URL": " http://h:8086 ",
+               "BACKFILL_FROM": " ", "LOOKBACK_DAYS": " ", "INFLUX_USERNAME": ""}
+        with unittest.mock.patch.dict(oi.os.environ, env, clear=True):
+            cfg = oi.load_config()
+        self.assertIsNone(cfg["backfill_from"])
+        self.assertEqual(cfg["lookback_days"], 7)
+        self.assertEqual(cfg["influx"]["url"], "http://h:8086")
+        self.assertIsNone(cfg["influx"]["username"])
 
 
 class InfluxWriterTest(unittest.TestCase):
