@@ -98,7 +98,6 @@ In testing against a year of real statements, costs were within ±2% of the bill
 ## Development
 
 - **Tests:** run `python -m unittest` from the repo root.
-- **Unraid deploys:** `deploy.ps1` builds and (re)deploys the container on an Unraid server over SSH, e.g. `./deploy.ps1 -Server root@tower -InfluxUrl http://tower:8086 -OctopusApiKey sk_live_... -AccountNumber A-XXXX`.
 - **Releases:** pushing a tag like `v1.0.1` makes GitHub Actions run the tests and publish `linux/amd64` and `linux/arm64` images to Docker Hub. This needs the `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` repository secrets.
 
 ## Contributing
