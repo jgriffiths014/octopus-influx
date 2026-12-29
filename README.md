@@ -43,6 +43,22 @@ docker run -d --name octopus-influx --restart unless-stopped \
 
 Download [`unraid/my-octopus-influx.xml`](unraid/my-octopus-influx.xml) and copy it to `/boot/config/plugins/dockerMan/templates-user/`. Then go to **Docker → Add Container → Template: octopus-influx** and fill in your details.
 
+## Grafana dashboard
+
+A ready-made dashboard is in [`grafana/octopus-influx-dashboard.json`](grafana/octopus-influx-dashboard.json). It needs Grafana 10.4 or later and was tested on 13.4.
+
+1. In Grafana, go to **Dashboards → New → Import** and upload the file.
+2. Pick an **InfluxQL** InfluxDB data source. It can point at any database, because the queries name the database explicitly.
+3. If the collector writes to a database other than `octopus`, change the **Database** box at the top of the dashboard.
+
+It includes:
+- **Overview:** electricity and gas use, cost and effective rate.
+- **Electricity:** daily use and cost split between home and EV, and half-hourly use plotted against the unit price.
+- **Prices:** the next 24 hours of half-hourly prices, the current price, standing charge and tariff, and price history.
+- **EV charging:** EV vs home energy and cost, smart-charge half-hours, and Octopus's charging sessions.
+- **Gas:** daily use and cost.
+- **Monthly summary:** cost and energy for the last 12 months.
+
 ## Configuration
 
 | Variable | Default | Notes |
