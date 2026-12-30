@@ -8,12 +8,17 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/jgriffiths014/octopus-influx/issues</Support>
   <Project>https://github.com/jgriffiths014/octopus-influx</Project>
-  <TemplateURL>https://raw.githubusercontent.com/jgriffiths014/octopus-influx/main/unraid/my-octopus-influx.xml</TemplateURL>
-  <Overview>Collects Octopus Energy half-hourly consumption, unit rates (incl. Agile), standing charges and costs into an existing InfluxDB.</Overview>
-  <Category>Tools:</Category>
+  <TemplateURL>https://raw.githubusercontent.com/jgriffiths014/octopus-influx/main/templates/octopus-influx.xml</TemplateURL>
+  <ReadMe>https://github.com/jgriffiths014/octopus-influx#readme</ReadMe>
+  <Icon>https://raw.githubusercontent.com/jgriffiths014/octopus-influx/main/icon.png</Icon>
+  <Overview>Collects your Octopus Energy smart meter data into your existing InfluxDB (1.x or 2.x), ready for Grafana. It finds your electricity and gas meters from your account, prices every half-hour on the tariff you were on at the time (Agile, Go, Intelligent Octopus Go, Economy 7, Tracker, fixed and Outgoing), and records unit rates including tomorrow's Agile prices, standing charges and costs. For Intelligent Octopus Go it prices smart-charge slots at the off-peak rate and splits EV charging from home usage. A ready-made Grafana dashboard is available in the project repository. No web UI: it runs in the background and polls hourly.</Overview>
+  <Category>HomeAutomation: Tools:Utilities</Category>
+  <Requires>An existing InfluxDB (1.x or 2.x) with a database or bucket for this app to write to, and an Octopus Energy API key and account number.</Requires>
+  <License>MIT</License>
+  <ExtraSearchTerms>octopus energy agile intelligent go electricity gas smart meter influxdb grafana tariff ev</ExtraSearchTerms>
   <Config Name="Octopus API key" Target="OCTOPUS_API_KEY" Default="" Mode="" Description="From https://octopus.energy/dashboard/new/accounts/personal-details/api-access" Type="Variable" Display="always" Required="true" Mask="true"/>
   <Config Name="Octopus account number" Target="OCTOPUS_ACCOUNT_NUMBER" Default="" Mode="" Description="e.g. A-1234ABCD" Type="Variable" Display="always" Required="true" Mask="false"/>
-  <Config Name="InfluxDB URL" Target="INFLUX_URL" Default="http://192.168.1.10:8086" Mode="" Description="Your existing InfluxDB" Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="InfluxDB URL" Target="INFLUX_URL" Default="" Mode="" Description="Your existing InfluxDB, e.g. http://192.168.1.10:8086" Type="Variable" Display="always" Required="true" Mask="false"/>
   <Config Name="InfluxDB version" Target="INFLUX_VERSION" Default="1" Mode="" Description="1 (database/user/password) or 2 (org/bucket/token)" Type="Variable" Display="always" Required="true" Mask="false"/>
   <Config Name="InfluxDB database (v1)" Target="INFLUX_DATABASE" Default="octopus" Mode="" Description="Must already exist (CREATE DATABASE octopus)" Type="Variable" Display="always" Required="false" Mask="false"/>
   <Config Name="InfluxDB retention policy (v1)" Target="INFLUX_RETENTION_POLICY" Default="" Mode="" Description="Blank = default" Type="Variable" Display="advanced" Required="false" Mask="false"/>

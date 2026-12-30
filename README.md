@@ -1,3 +1,5 @@
+<img src="icon.png" alt="octopus-influx icon" width="96" align="right">
+
 # octopus-influx
 
 [![CI](https://github.com/jgriffiths014/octopus-influx/actions/workflows/ci.yml/badge.svg)](https://github.com/jgriffiths014/octopus-influx/actions/workflows/ci.yml) [![Docker Hub](https://img.shields.io/docker/v/gogglebox666/octopus-influx?label=docker%20hub)](https://hub.docker.com/r/gogglebox666/octopus-influx)
@@ -41,7 +43,7 @@ docker run -d --name octopus-influx --restart unless-stopped \
 
 ### Unraid
 
-Download [`unraid/my-octopus-influx.xml`](unraid/my-octopus-influx.xml) and copy it to `/boot/config/plugins/dockerMan/templates-user/`. Then go to **Docker → Add Container → Template: octopus-influx** and fill in your details.
+Search for **octopus-influx** in **Apps** (Community Applications) once it's listed. Until then, download [`templates/octopus-influx.xml`](templates/octopus-influx.xml) to `/boot/config/plugins/dockerMan/templates-user/`, then go to **Docker → Add Container → Template: octopus-influx** and fill in your details.
 
 ## Grafana dashboard
 
