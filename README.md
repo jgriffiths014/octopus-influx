@@ -54,12 +54,14 @@ A ready-made dashboard is in [`grafana/octopus-influx-dashboard.json`](grafana/o
 3. If the collector writes to a database other than `octopus`, change the **Database** box at the top of the dashboard.
 
 It includes:
-- **Overview:** electricity and gas use, cost and effective rate.
-- **Electricity:** daily use and cost split between home and EV, and half-hourly use plotted against the unit price.
-- **Prices:** the next 24 hours of half-hourly prices, the current price, standing charge and tariff, and price history.
-- **EV charging:** EV vs home energy and cost, smart-charge half-hours, and Octopus's charging sessions.
-- **Gas:** daily use and cost.
+- **Total electricity** shows combined home and EV usage and cost for the selected range. Cost includes standing charges.
+- **Home electricity** shows usage and cost totals, daily averages, and daily charts. The cost chart shows standing charges separately, and the cost cards cover usage only.
+- **EV charging** shows EV usage and cost totals, daily averages, daily charts, the effective charging rate, smart-charge half-hours, and Octopus's charging sessions.
+- **Prices** shows upcoming and historical prices, the current price, standing charge and tariff, the effective electricity rate, and half-hourly usage against the unit price.
+- **Gas** shows usage, cost and effective rate, with daily usage and cost charts.
 - **Monthly summary:** cost and energy for the last 12 months.
+
+Daily averages use days with data in the selected range, including any partial days.
 
 ## Configuration
 
